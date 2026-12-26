@@ -1,0 +1,21 @@
+<script>
+  import { story } from '../lib/site.js';
+  import { rise } from '../lib/motion.js';
+</script>
+
+<section id="story" data-tone="dark" class="dark bg-deep pt-24 pb-10 text-white">
+  <div class="wrap">
+    <p class="lead text-mist">Our story</p>
+    <h2 class="huge mt-4 lg:text-[min(8.6vw,15svh)]!" aria-label="Generation and enhance: GenHance">
+      <span aria-hidden="true">Gen<span class="text-white/28">eration</span><br /><span class="text-white/28">en</span><span class="text-glow">Hance</span></span>
+    </h2>
+    <ol class="mt-14 lg:mt-[min(8vw,9svh)] grid gap-10 lg:grid-cols-3 lg:gap-14" {@attach rise()}>
+      {#each story as { name, text }}
+        <li class="border-t border-white/25 pt-6">
+          <h3 class="name">{name}</h3>
+          <p class="mt-4 max-w-[26rem] text-lg leading-relaxed text-mist">{text}</p>
+        </li>
+      {/each}
+    </ol>
+  </div>
+</section>
