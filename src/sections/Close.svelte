@@ -26,13 +26,13 @@
 </script>
 
 <footer data-tone="dark" class="dark bg-deep text-white">
-  <div class="wrap pt-[clamp(5rem,10vw,9rem)] pb-10">
+  <div class="wrap pt-[clamp(6rem,10vw,9rem)] short:pt-20! pb-10 short:pb-5!">
     <div id="enquire" class={['grid gap-12', showForm && 'lg:grid-cols-[1.1fr_1fr] lg:gap-20']}>
       <div {@attach rise()}>
-        <h2 class="huge max-w-[11ch]">Give your child a head start.</h2>
+        <h2 class="huge max-w-[11ch] short:text-[2.9rem]!">Give your child a head start.</h2>
         {#if showForm}<p class="lead mt-6 max-w-[30rem] text-mist">Tell us a little about your child. We will suggest where to begin and share class timings and fees.</p>{/if}
         {#if contact.address || contact.hours}<p class="lead mt-6 max-w-[30rem]">{contact.address}{#if contact.address && contact.hours}<br />{/if}{contact.hours}</p>{/if}
-        <div class="mt-9 flex flex-wrap gap-3">
+        <div class="mt-9 short:mt-4! flex flex-wrap gap-3">
           {#each calls as [href, name]}<a {href} class="btn btn-line">{name}</a>{/each}
           <a href="#play" class={['btn', showForm || calls.length ? 'btn-line' : 'btn-paper']}>Play Bead Rush</a>
         </div>
@@ -51,7 +51,7 @@
       {/if}
     </div>
 
-    <div class="mt-24 flex flex-wrap items-end justify-between gap-8">
+    <div class="mt-24 max-sm:mt-16 short:mt-7! flex flex-wrap items-end justify-between gap-8">
       <Logo />
       <p class="max-w-[38rem] text-sm leading-relaxed text-mist">
         Tamil film voice: <a class="underline underline-offset-2 hover:text-white" href="https://huggingface.co/tinisoft/piper-ta_IN-rasa_male-medium">Piper ta_IN “Rasa Male” by tinisoft</a> (pitch changed), trained on the AI4Bharat Rasa dataset, CC BY 4.0. Film footage and music: Mixkit.

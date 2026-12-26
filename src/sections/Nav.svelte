@@ -16,7 +16,7 @@
 <svelte:window onscroll={look} onresize={look} onkeydown={(e) => { if (e.key === 'Escape') open = false; }} />
 
 <header class={['fixed inset-x-0 top-0 z-50 transition-colors duration-300', dark ? 'dark text-white' : 'text-ink', (!over || open) && (dark ? 'bg-deep' : 'bg-paper')]}>
-  <nav class="wrap flex h-18 items-center gap-8" aria-label="Main">
+  <nav class="wrap flex h-18 items-center gap-8 max-sm:gap-4" aria-label="Main">
     <a href="#top" class="mr-auto rounded-lg" aria-label="GenHance Academy, back to the top"><Logo /></a>
     <div class="hidden gap-5 text-[0.95rem] font-medium lg:flex xl:gap-7">
       {#each links as [href, name]}
@@ -31,7 +31,7 @@
     </button>
   </nav>
   {#if open}
-    <div id="menu" class="wrap grid pb-6 text-[1.7rem] font-medium tracking-[-0.03em] lg:hidden">
+    <div id="menu" class="wrap grid max-h-[calc(100svh-4.5rem)] overflow-y-auto pb-6 short:grid-flow-col short:grid-rows-4 short:gap-x-10 text-[1.7rem] font-medium tracking-[-0.03em] lg:hidden">
       {#each links as [href, name]}<a {href} class="border-t border-current/15 py-3" onclick={() => (open = false)}>{name}</a>{/each}
     </div>
   {/if}

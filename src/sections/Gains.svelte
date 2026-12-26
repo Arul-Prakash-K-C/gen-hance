@@ -12,15 +12,15 @@
 </script>
 
 <section id="benefits" data-tone="light" class="bg-paper">
-  <div class="wrap grid grid-cols-[4.5rem_1fr] gap-x-7 lg:grid-cols-[1fr_1.6fr] lg:gap-x-16">
-    <h2 class="title sticky top-18 z-10 col-span-2 self-start bg-paper pt-5 pb-4 lg:top-28 lg:col-span-1 lg:col-start-1 lg:row-start-1 lg:max-w-[9ch] lg:p-0">Five things the beads train.</h2>
-    <div class="lg:col-start-1 lg:row-start-1">
-      <div class="sticky top-0 grid h-svh place-items-center lg:content-end lg:justify-items-start lg:pb-[7svh] lg:pl-[3vw]"><Rod digit={at + 1} class="h-auto w-full lg:h-[min(48svh,100svh-28rem)] lg:w-auto" /></div>
+  <div class="wrap grid grid-cols-[4.5rem_minmax(0,1fr)] gap-x-7 side:grid-cols-[1fr_1.6fr] side:gap-x-16">
+    <h2 class="title sticky top-18 z-10 col-span-2 self-start bg-paper pt-5 pb-4 side:top-28 short:top-20! side:col-span-1 side:col-start-1 side:row-start-1 side:max-w-[9ch] side:p-0">Five things the beads train.</h2>
+    <div class="side:col-start-1 side:row-start-1">
+      <div class="sticky top-0 grid h-svh place-items-center side:content-end side:justify-items-start side:pb-[7svh] side:pl-[3vw]"><Rod digit={at + 1} class="h-auto w-full side:h-[min(48svh,100svh-28rem)] short:h-[36svh]! side:w-auto" /></div>
     </div>
-    <ol bind:this={list} data-stops="center" class="py-[28svh] lg:col-start-2 lg:row-start-1">
+    <ol bind:this={list} data-stops="center" class="py-[28svh] side:col-start-2 side:row-start-1">
       {#each gains as { name, text }, i}
         <li class={['flex min-h-[44svh] flex-col justify-center transition-opacity duration-300', at === i ? '' : 'opacity-0']}>
-          <h3 class="font-medium text-[clamp(2.5rem,8vw,8.4rem)] leading-[0.95] tracking-[-0.055em]">{name}</h3>
+          <h3 class="font-medium text-[min(2.5rem,10vw)] sm:text-[clamp(2.5rem,8vw,8.4rem)] leading-[0.95] tracking-[-0.055em]">{name}</h3>
           <p class="lead mt-4 max-w-[31rem]">{text}</p>
         </li>
       {/each}

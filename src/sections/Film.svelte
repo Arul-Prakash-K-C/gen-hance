@@ -11,8 +11,8 @@
   }
 </script>
 
-<section id="film" data-tone="dark" class="dark bg-deep pt-28 text-white">
-  <div class="wrap flex flex-wrap items-end justify-between gap-x-16 gap-y-6 pb-10" {@attach rise()}>
+<section id="film" data-tone="dark" class="dark bg-deep pt-28 short:pt-20! text-white">
+  <div class="wrap flex flex-wrap items-end justify-between gap-x-16 gap-y-6 pb-10 short:pb-4!" {@attach rise()}>
     <h2 class="title">From “I can’t”<br />to “I can”.</h2>
     <p class="lead max-w-[26rem] text-mist">Our one-minute film, in English or Tamil.</p>
   </div>

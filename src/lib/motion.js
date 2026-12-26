@@ -9,6 +9,7 @@ export const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /** Attachment: the children rise into place once, one after the other. */
 export const rise = ({ y = 36, stagger = 0.09 } = {}) => (node) => {
   if (calm) return;
+  node.dataset.reveal = ''; // steps.js measures these children without the offset
   const tween = gsap.from(node.children, {
     y, opacity: 0, duration: 0.9, ease: 'expo.out', stagger, clearProps: 'transform,opacity',
     scrollTrigger: { trigger: node, start: 'top 82%', once: true }

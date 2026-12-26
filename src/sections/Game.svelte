@@ -121,15 +121,15 @@
   });
 </script>
 
-<section id="play" data-tone="light" class="bg-paper pt-28 pb-10">
+<section id="play" data-tone="light" class="bg-paper pt-28 pb-10 short:pt-20!">
   <div class="wrap">
     <div class="flex flex-wrap items-end justify-between gap-x-16 gap-y-5" {@attach rise()}>
       <h2 class="title">Bead Rush</h2>
       <p class="lead max-w-[30rem] text-soft">Try it yourself, at any age. You have sixty seconds. Slide the beads until the abacus shows the answer, and the next one comes by itself.</p>
     </div>
 
-    <div bind:this={panel} data-block class="mt-8 grid scroll-mt-2 overflow-hidden rounded-[1.25rem] bg-white lg:grid-cols-[1fr_1.1fr]">
-      <div class="flex flex-col p-[clamp(1.25rem,3vw,2.75rem)]">
+    <div bind:this={panel} data-block class="mt-8 short:mt-5! grid scroll-mt-2 overflow-hidden rounded-[1.25rem] bg-white side:grid-cols-[1fr_1.1fr]">
+      <div class="flex flex-col p-[clamp(1.25rem,3vw,2.75rem)] phone:py-4 short:p-3!">
         <div class="flex items-center gap-4">
           <!-- the clock: one bead slides away every six seconds -->
           <div class="relative h-5 grow lg:h-7" role="timer" aria-label="{Math.ceil(left)} seconds left">
@@ -146,11 +146,11 @@
           </button>
         </div>
 
-        <div class={['my-auto lg:py-8', phase === 'playing' ? 'py-3' : 'py-6']}>
+        <div class={['my-auto lg:py-8', phase === 'playing' ? 'py-3 short:py-1!' : 'py-6 phone:py-3 short:py-1!']}>
           {#if phase === 'playing'}
             <p class="hidden font-semibold text-soft lg:block">{info.help}</p>
             <p class="text-[clamp(3.8rem,7.6vw,7.2rem)] lg:mt-2 leading-none font-medium tracking-[-0.05em] whitespace-nowrap tabular-nums">{#if q.flash}<span class={flash === null ? '' : 'text-wood'}>{flash ?? '= ?'}</span>&nbsp;{:else}{q.text}{/if}</p>
-            <div class="mt-2 min-h-13 lg:mt-5">
+            <div class="mt-2 short:mt-0! min-h-13 lg:mt-5">
               {#if flash !== null}<p class="py-2.5 font-semibold text-soft">Watch and add.</p>
               {:else if hint}<p class="max-w-[26rem] text-lg leading-snug font-semibold text-wood">{q.hint}</p>
               {:else}<button class="-ml-1 min-h-11 px-1 font-semibold text-wood underline decoration-2 underline-offset-4 hover:text-ink" onclick={() => (hint = true)}>{q.flash ? 'Show me the numbers' : 'Show me a hint'}</button>{/if}
@@ -161,12 +161,12 @@
               <p class="mt-1 flex items-baseline gap-4"><span class="text-[clamp(4.5rem,10vw,8.5rem)] leading-none font-medium tracking-[-0.05em] text-wood tabular-nums">{score}</span><span class="text-xl font-semibold">points, {solved} solved</span></p>
             {/if}
             <fieldset class={phase === 'over' ? 'mt-6' : ''}>
-              <legend class="mb-3 text-xl font-semibold">Pick a game</legend>
+              <legend class="mb-3 phone:mb-2 short:mb-1! text-xl font-semibold">Pick a game</legend>
               {#each MODES as m}
-                <label class={['mb-2.5 flex cursor-pointer items-center gap-4 rounded-xl px-5 py-3.5 transition-colors has-focus-visible:outline-3 has-focus-visible:outline-wood', mode === m.id ? 'bg-ink text-white' : 'bg-paper hover:bg-line']}>
+                <label class={['mb-2.5 phone:mb-2 short:mb-1! flex cursor-pointer items-center gap-4 rounded-xl px-5 py-3.5 phone:py-2.5 short:py-1.5! transition-colors has-focus-visible:outline-3 has-focus-visible:outline-wood', mode === m.id ? 'bg-ink text-white' : 'bg-paper hover:bg-line']}>
                   <input type="radio" name="mode" value={m.id} checked={mode === m.id} onchange={() => setMode(m.id)} class="sr-only" />
                   <span class="bead h-6 w-8 shrink-0" style="background:{mode === m.id ? 'var(--color-glow)' : '#a9aba9'}"></span>
-                  <span class="grow"><span class="block text-lg leading-tight font-semibold">{m.name}</span><span class={['block text-sm font-medium', mode === m.id ? 'text-white/75' : 'text-soft']}>{m.help}</span></span>
+                  <span class="grow"><span class="block text-lg leading-tight font-semibold">{m.name}</span><span class={['block text-sm font-medium short:hidden', mode === m.id ? 'text-white/75' : 'text-soft phone:hidden']}>{m.help}</span></span>
                   {#if best[m.id]}<span class="text-right text-sm font-semibold">Best <b class="block text-lg leading-none">{best[m.id]}</b></span>{/if}
                 </label>
               {/each}
@@ -175,7 +175,7 @@
         </div>
 
         {#if phase === 'playing'}
-          <dl class="flex gap-10">
+          <dl class="flex gap-10 tiny:hidden">
             {#each [['Score', score], ['Solved', solved], ['In a row', streak]] as [k, v]}
               <div><dt class="text-sm font-semibold text-soft">{k}</dt><dd class="text-3xl font-medium tabular-nums">{v}</dd></div>
             {/each}
@@ -185,15 +185,15 @@
         {/if}
       </div>
 
-      <div bind:this={box} class="relative bg-[#d9dad9] pb-22">
+      <div bind:this={box} class="relative bg-[#d9dad9] pb-22 phone:pb-20 short:pb-15!">
         <!-- svelte-ignore a11y_no_interactive_element_to_noninteractive_role -->
-        <canvas bind:this={canvas} class={['block h-[min(24rem,40svh)] w-full touch-manipulation lg:h-[min(33rem,55svh)]', failed && 'hidden']} role="img" aria-label="Abacus showing {value}"></canvas>
-        <div class={['bottom-4 h-16', failed ? 'grid min-h-60 grid-cols-3 place-items-center' : 'absolute inset-x-0']}>
+        <canvas bind:this={canvas} class={['block w-full touch-manipulation lg:h-[min(33rem,55svh)] short:h-[56svh]!', phase === 'playing' ? 'h-[min(24rem,40svh)] tiny:h-[36svh]' : 'h-[min(24rem,26svh)]', failed && 'hidden']} role="img" aria-label="Abacus showing {value}"></canvas>
+        <div class={['bottom-4 h-16 phone:bottom-2 short:bottom-2! short:h-12!', failed ? 'grid min-h-60 grid-cols-3 place-items-center' : 'absolute inset-x-0']}>
           {#each PLACES as place, i}
             <div class={failed ? '' : 'absolute -translate-x-1/2'} style={failed ? '' : `left:${rods[i] ?? 0}px; visibility:${rods.length ? 'visible' : 'hidden'}`}>
               {#if failed}<button class="btn btn-line w-14 px-0!" aria-label="{place}: one more" onclick={() => turn(i, 1)}>+</button>{/if}
               <div role="spinbutton" tabindex="0" aria-label="{place} rod. Arrow keys move the beads" aria-valuenow={digits[i]} aria-valuemin="0" aria-valuemax="9" onkeydown={(e) => keys(e, i)}
-                class={['grid h-16 w-14 place-items-center rounded-xl text-4xl font-medium tabular-nums transition-colors', locked ? 'bg-wood text-white' : 'bg-white']}>{digits[i]}</div>
+                class={['grid h-16 w-14 short:h-12! short:w-9! short:text-3xl! place-items-center rounded-xl text-4xl font-medium tabular-nums transition-colors', phase !== 'playing' && 'phone:w-9 phone:h-12 phone:text-3xl', locked ? 'bg-wood text-white' : 'bg-white']}>{digits[i]}</div>
               {#if failed}<button class="btn btn-line w-14 px-0!" aria-label="{place}: one less" onclick={() => turn(i, -1)}>−</button>{/if}
             </div>
           {/each}
