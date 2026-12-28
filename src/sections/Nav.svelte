@@ -17,7 +17,7 @@
 
 <header class={['fixed inset-x-0 top-0 z-50 transition-colors duration-300', dark ? 'dark text-white' : 'text-ink', (!over || open) && (dark ? 'bg-deep' : 'bg-paper')]}>
   <nav class="wrap flex h-18 items-center gap-8 max-sm:gap-4" aria-label="Main">
-    <a href="#top" class="mr-auto rounded-lg" aria-label="GenHance Academy, back to the top"><Logo /></a>
+    <a href="#top" class="mr-auto rounded-lg" aria-label="GenHance Abacus Academy, back to the top"><Logo /></a>
     <div class="hidden gap-5 text-[0.95rem] font-medium lg:flex xl:gap-7">
       {#each links as [href, name]}
         <a {href} class="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0_1.5px] bg-[0_85%] bg-no-repeat py-2 transition-[background-size] duration-300 hover:bg-[length:100%_1.5px]">{name}</a>

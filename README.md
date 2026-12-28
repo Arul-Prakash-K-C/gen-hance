@@ -1,4 +1,4 @@
-# GenHance Academy website, second design (scroll film)
+# GenHance Abacus Academy website, second design (scroll film)
 
 Scrolling moves the camera over a wooden abacus (still frames in `public/media/tour`). The "giant abacus" design is in `../genhance-academy-site`.
 
