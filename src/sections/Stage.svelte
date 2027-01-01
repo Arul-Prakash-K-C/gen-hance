@@ -2,7 +2,7 @@
   // Scrolling moves the camera over a wooden abacus. At the end the table goes away and only the beads stay.
   import { onMount } from 'svelte';
   import { calm } from '../lib/motion.js';
-  import { canEnquire } from '../lib/site.js';
+  import { canEnquire, motto } from '../lib/site.js';
   import { t } from '../lib/lang.svelte.js';
 
   const FRAMES = { wide: 140, tall: 104 }, END = 1.35;
@@ -77,7 +77,7 @@
     <canvas bind:this={canvas} class="absolute inset-0 size-full" role="img" aria-label={t('A wooden abacus. Its beads slide into place, then the frame fades and the beads are left glowing in the dark')}></canvas>
 
     <div class={['beat pt-24 lg:pt-[13svh] short:pt-18!', on(0, 0.06) && 'on']}>
-      <h1 class="huge short:text-[12svh]! lg:text-[min(8.6vw,14.5svh)]!">{t('Small beads.')}<br />{t('Big confidence.')}</h1>
+      <h1 lang="en" class="huge short:text-[12svh]! lg:text-[min(8.6vw,14.5svh)]!">{motto[0]}<br />{motto[1]}</h1>
       <div class="mt-5 short:mt-3! flex flex-wrap items-center gap-x-8 gap-y-5 lg:mt-7">
         <p class="lead max-w-[23rem]">{t('Abacus and mental maths classes for children.')}</p>
         <div class="flex gap-2.5">

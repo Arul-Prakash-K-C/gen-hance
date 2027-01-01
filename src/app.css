@@ -83,7 +83,7 @@
 @utility btn-line { box-shadow: inset 0 0 0 1.5px currentColor; &:hover { background: rgb(128 128 128 / 0.18); } }
 
 .huge, .title, .word { font-family: 'Host Grotesk', 'Tamil Big', sans-serif; }
-html[lang='ta'] :is(.huge, .title, .word, .name) { letter-spacing: 0; }
+html[lang='ta'] :is(.huge, .title, .word, .name):not([lang='en']) { letter-spacing: 0; }
 html[lang='ta'] .links { gap: 1rem; font-size: 0.95rem; white-space: nowrap; }
 /* the Tamil menu needs a wide screen; on smaller ones it is behind the menu button */
 @media (max-width: 1279px) { html[lang='ta'] { .links { display: none; } .burger, #menu { display: grid; } } }
